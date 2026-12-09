@@ -1,0 +1,27 @@
+{
+  "name": "assistencia-landing",
+  "private": true,
+  "scripts": {
+    "dev": "next dev",
+    "build": "next build",
+    "start": "npx serve out"
+  },
+  "dependencies": {
+    "next": "15.1.6",
+    "react": "19.0.0",
+    "react-dom": "19.0.0",
+    "lucide-react": "0.468.0",
+    "@fontsource-variable/manrope": "^5.1.0"
+  },
+  "devDependencies": {
+    "typescript": "5.7.3",
+    "@types/react": "19.0.8",
+    "@types/react-dom": "19.0.3",
+    "@types/node": "22.10.7",
+    "tailwindcss": "4.1.11",
+    "@tailwindcss/postcss": "4.1.11"
+  },
+  "overrides": {
+    "@tailwindcss/oxide": "4.1.11"
+  }
+}
