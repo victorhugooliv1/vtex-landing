@@ -25,7 +25,7 @@ export default function QuoteForm() {
     window.open(waLink(msg), "_blank", "noopener");
   };
 
-  const field = "mt-2 w-full rounded-lg border border-line bg-ink px-4 py-3 outline-none transition focus:border-accent";
+  const field = "mt-2 w-full rounded-lg border border-line bg-ink px-4 py-3 outline-none transition focus:border-cyan";
   const Err = ({ k }: { k: keyof F }) => err[k] ? <p id={`${k}-e`} className="mt-1.5 text-sm text-red-400">{err[k]}</p> : null;
   const a = (k: keyof F) => ({ id: k, "aria-invalid": !!err[k], "aria-describedby": err[k] ? `${k}-e` : undefined });
 
@@ -35,7 +35,7 @@ export default function QuoteForm() {
         <div>
           <h2 className="text-3xl font-bold tracking-tight md:text-5xl">Solicite um orçamento</h2>
           <p className="mt-5 max-w-sm leading-relaxed text-mute">Preencha os dados e a mensagem abre pronta no WhatsApp. Se preferir, chame direto.</p>
-          <a href={waLink()} target="_blank" rel="noopener" className="mt-8 inline-flex items-center gap-2 rounded-lg border border-line px-5 py-3 font-semibold transition hover:border-accent hover:text-accent">
+          <a href={waLink()} target="_blank" rel="noopener" className="mt-8 inline-flex items-center gap-2 rounded-lg border border-line px-5 py-3 font-semibold transition hover:border-cyan hover:text-cyan">
             <MessageCircle size={18} aria-hidden />Conversar no WhatsApp
           </a>
         </div>
@@ -47,7 +47,7 @@ export default function QuoteForm() {
           </label>
           <label className="text-sm">Marca e modelo<input {...a("modelo")} value={f.modelo} onChange={set("modelo")} placeholder="Ex.: DualSense, PS5" className={field} /></label>
           <label className="text-sm sm:col-span-2">Descrição do problema *<textarea {...a("problema")} rows={4} value={f.problema} onChange={set("problema")} className={field} /><Err k="problema" /></label>
-          <button type="submit" className="rounded-lg bg-accent px-6 py-3.5 font-semibold text-ink transition hover:brightness-110 sm:col-span-2">Enviar pelo WhatsApp</button>
+          <button type="submit" className="chamfer bg-accent px-6 py-3.5 font-semibold text-ink transition hover:bg-cyan sm:col-span-2">Enviar pelo WhatsApp</button>
         </form>
       </div>
     </section>

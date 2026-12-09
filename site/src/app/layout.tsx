@@ -8,7 +8,7 @@ export const metadata: Metadata = {
   metadataBase: new URL(site.url),
   title: `${site.name} | Assistência técnica de consoles, controles e PCs em ${site.city}`,
   description: desc,
-  openGraph: { title: site.name, description: desc, locale: "pt_BR", type: "website" },
+  openGraph: { title: `${site.name} | ${site.tagline}`, description: desc, locale: "pt_BR", type: "website" },
 };
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {

@@ -15,7 +15,7 @@ export default function Services() {
         <div className="mt-16 grid gap-x-16 gap-y-14 md:grid-cols-2">
           {groups.map(({ icon: Icon, title, items }) => (
             <div key={title} className="border-t border-line pt-6">
-              <h3 className="flex items-center gap-3 text-xl font-semibold"><Icon size={20} className="text-accent" aria-hidden />{title}</h3>
+              <h3 className="flex items-center gap-3 text-xl font-semibold"><Icon size={20} className="text-cyan" aria-hidden />{title}</h3>
               <ul className="mt-5 space-y-2.5 text-mute">{items.map((i) => <li key={i}>{i}</li>)}</ul>
             </div>
           ))}

@@ -1,9 +1,10 @@
 // Todas as informações comerciais ficam aqui.
 export const site = {
-  name: "Nome da Assistência",
+  name: "VTX Tech",
+  tagline: "Assistência Técnica & Games",
   whatsapp: "5534900000000", // DDI + DDD + número, só dígitos
-  instagram: "https://instagram.com/seu_perfil",
-  instagramHandle: "@seu_perfil",
+  instagram: "https://instagram.com/vtxtech.oficial",
+  instagramHandle: "@vtxtech.oficial",
   city: "Uberlândia",
   state: "MG",
   url: "https://seudominio.com.br",

@@ -8,7 +8,7 @@ export default function Header() {
   return (
     <header className="fixed inset-x-0 top-0 z-40 border-b border-line/70 bg-ink/85 backdrop-blur">
       <div className="mx-auto flex h-16 max-w-6xl items-center justify-between px-5">
-        <a href="#inicio" className="font-bold tracking-tight">{site.name}</a>
+        <a href="#inicio" aria-label={`${site.name} — início`}><img src="/logo.png" alt={site.name} className="h-9 w-auto" /></a>
         <nav aria-label="Principal" className="hidden gap-8 text-sm text-mute md:flex">
           {site.nav.map(([l, h]) => <a key={h} href={h} className="transition-colors hover:text-white">{l}</a>)}
         </nav>

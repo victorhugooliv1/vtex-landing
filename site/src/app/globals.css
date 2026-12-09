@@ -1,13 +1,18 @@
 @import "tailwindcss";
 @theme {
   --font-sans: "Manrope Variable", ui-sans-serif, system-ui, sans-serif;
-  --color-ink: #0e0f11;
-  --color-graphite: #17181b;
-  --color-line: #2a2c31;
-  --color-mute: #9b9ea6;
-  --color-accent: #e8a33d;
+  --color-ink: #0c1116;
+  --color-graphite: #131a22;
+  --color-line: #243040;
+  --color-mute: #98a3b3;
+  --color-accent: #ff6b0f;
+  --color-cyan: #1cb4dc;
 }
 html { scroll-behavior: smooth; scroll-padding-top: 5rem; }
 body { background: var(--color-ink); color: #ebecef; -webkit-font-smoothing: antialiased; }
 :focus-visible { outline: 2px solid var(--color-accent); outline-offset: 3px; border-radius: 4px; }
 @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } * { transition: none !important; } }
+
+/* Cantos chanfrados, como os painéis da capa */
+.chamfer { clip-path: polygon(12px 0, 100% 0, 100% calc(100% - 12px), calc(100% - 12px) 100%, 0 100%, 0 12px); }
+.grid-bg { background-image: linear-gradient(var(--color-line) 1px, transparent 1px), linear-gradient(90deg, var(--color-line) 1px, transparent 1px); background-size: 40px 40px; }

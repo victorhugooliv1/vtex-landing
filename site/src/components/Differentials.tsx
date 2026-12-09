@@ -9,7 +9,7 @@ export default function Differentials() {
     <section id="diferenciais" className="bg-graphite py-24 md:py-28">
       <div className="mx-auto grid max-w-6xl gap-10 px-5 sm:grid-cols-2 lg:grid-cols-4">
         {items.map(([t, d]) => (
-          <div key={t} className="border-l-2 border-accent/70 pl-5">
+          <div key={t} className="border-l-2 border-cyan/80 pl-5">
             <h3 className="font-semibold">{t}</h3>
             <p className="mt-2 text-sm leading-relaxed text-mute">{d}</p>
           </div>
