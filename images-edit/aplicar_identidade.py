@@ -7,6 +7,8 @@ Uso básico (processa tudo que estiver na pasta "fotos"):
 
 Opções:
     python aplicar_identidade.py --formato retrato
+    python aplicar_identidade.py --largura 1080      (reduz para um tamanho fixo)
+    python aplicar_identidade.py --png               (sem compressão)
     python aplicar_identidade.py --formato story --entrada minhas_fotos --saida prontas
     python aplicar_identidade.py --sem-texto
 
@@ -16,7 +18,7 @@ O texto da foto vem do nome do arquivo:
 """
 import argparse
 from pathlib import Path
-from PIL import Image, ImageDraw, ImageEnhance, ImageFont, ImageOps
+from PIL import Image, ImageDraw, ImageEnhance, ImageFilter, ImageFont, ImageOps
 
 # ---- Identidade da marca (altere aqui se a marca mudar) ----
 TINTA = (12, 17, 22)        # fundo escuro da marca
@@ -24,11 +26,12 @@ LARANJA = (255, 107, 15)
 CIANO = (28, 180, 220)
 BRANCO = (245, 247, 250)
 
+# Proporções (largura, altura). O tamanho final usa a resolução máxima da foto.
 FORMATOS = {
-    "quadrado": (1080, 1080),   # feed do Instagram
-    "retrato": (1080, 1350),    # feed vertical
-    "story": (1080, 1920),      # stories / status do WhatsApp
-    "site": (1600, 1200),       # hero ou galeria do site
+    "quadrado": (1, 1),     # feed do Instagram
+    "retrato": (4, 5),      # feed vertical
+    "story": (9, 16),       # stories / status do WhatsApp
+    "site": (4, 3),         # hero ou galeria do site
     "original": None,
 }
 PASTA = Path(__file__).parent
@@ -76,10 +79,10 @@ def grade_tecnica(tamanho, passo, inicio):
     d = ImageDraw.Draw(camada)
     y0 = int(h * inicio)
     for x in range(0, w, passo):
-        d.line([(x, y0), (x, h)], fill=CIANO + (16,), width=1)
+        d.line([(x, y0), (x, h)], fill=CIANO + (16,), width=max(1, passo // 40))
     for y in range(y0 - y0 % passo, h, passo):
         alpha = int(18 * (y - y0) / max(1, h - y0))
-        d.line([(0, y), (w, y)], fill=CIANO + (max(0, alpha),), width=1)
+        d.line([(0, y), (w, y)], fill=CIANO + (max(0, alpha),), width=max(1, passo // 40))
     return camada
 
 
@@ -102,11 +105,27 @@ def quebrar(texto, f, largura_max, d):
     return linhas + [atual] if atual else linhas
 
 
-def aplicar(caminho, destino, formato, texto):
-    foto = ImageOps.exif_transpose(Image.open(caminho)).convert("RGB")
-    tam = FORMATOS[formato]
-    foto = ImageOps.fit(foto, tam, Image.LANCZOS) if tam else foto
+def tamanho_final(foto, proporcao, largura):
+    """Maior recorte possível da foto na proporção pedida, sem perder resolução."""
     w, h = foto.size
+    if proporcao:
+        pw, ph = proporcao
+        w, h = (w, round(w * ph / pw)) if w * ph <= h * pw else (round(h * pw / ph), h)
+    if largura and largura < w:  # só reduz se você pedir uma largura menor
+        w, h = largura, round(h * largura / w)
+    return w, h
+
+
+def aplicar(caminho, destino, formato, texto, largura=None, png=False):
+    foto = ImageOps.exif_transpose(Image.open(caminho)).convert("RGB")
+    original = foto.size
+    tam = tamanho_final(foto, FORMATOS[formato], largura)
+    foto = ImageOps.fit(foto, tam, Image.LANCZOS)
+    if tam[0] < original[0] * 0.8:  # reduziu bastante: devolve a nitidez perdida
+        foto = foto.filter(ImageFilter.UnsharpMask(radius=1.2, percent=60, threshold=2))
+    w, h = foto.size
+    if w < 1080:
+        print(f"  Aviso: {Path(caminho).name} tem só {w}px de largura; use uma foto maior para melhor nitidez.")
     s = w / 1080
 
     # Tratamento leve de cor para casar com a paleta escura
@@ -141,7 +160,10 @@ def aplicar(caminho, destino, formato, texto):
         for i, linha in enumerate(linhas):
             d.text((margem, y + i * alt_linha), linha, font=f, fill=BRANCO)
 
-    img.convert("RGB").save(destino, quality=92, optimize=True)
+    if png:
+        img.convert("RGB").save(destino.with_suffix(".png"), optimize=True)
+    else:  # JPEG em qualidade máxima, sem compressão de cor (subsampling=0)
+        img.convert("RGB").save(destino, quality=97, subsampling=0)
 
 
 def main():
@@ -150,6 +172,8 @@ def main():
     p.add_argument("--saida", default=str(PASTA / "prontas"))
     p.add_argument("--formato", choices=FORMATOS, default="quadrado")
     p.add_argument("--sem-texto", action="store_true")
+    p.add_argument("--largura", type=int, help="largura final em px (ex.: 1080). Sem isso, mantém a resolução da foto")
+    p.add_argument("--png", action="store_true", help="salva em PNG, sem nenhuma compressão com perda")
     a = p.parse_args()
 
     entrada, saida = Path(a.entrada), Path(a.saida)
@@ -161,7 +185,7 @@ def main():
     for foto in fotos:
         texto = None if a.sem_texto else foto.stem.replace("_", " ").replace("-", " ").strip().capitalize()
         destino = saida / f"{foto.stem}_{a.formato}.jpg"
-        aplicar(foto, destino, a.formato, texto)
+        aplicar(foto, destino, a.formato, texto, a.largura, a.png)
         print(f"Pronta: {destino.name}")
     print(f"\n{len(fotos)} foto(s) salvas em '{saida}'.")
 
