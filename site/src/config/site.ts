@@ -2,12 +2,12 @@
 export const site = {
   name: "VTX Tech",
   tagline: "Assistência Técnica & Games",
-  whatsapp: "5534900000000", // DDI + DDD + número, só dígitos
+  whatsapp: "5534997672251", // DDI + DDD + número, só dígitos
   instagram: "https://instagram.com/vtxtech.oficial",
   instagramHandle: "@vtxtech.oficial",
   city: "Uberlândia",
   state: "MG",
-  url: "https://seudominio.com.br",
+  url: "https://vtxtechudi.com.br",
   // Carrossel do topo: até 10 imagens, colocadas na pasta /public.
   // Vazio = mostra o X da marca sobre a grade.
   heroImages: [
