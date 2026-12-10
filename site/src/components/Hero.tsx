@@ -16,7 +16,7 @@ export default function Hero() {
           <a href="#servicos" className="chamfer border border-line bg-graphite px-6 py-3.5 font-semibold transition hover:text-cyan">Conhecer serviços</a>
         </div>
       </div>
-      <div className="relative aspect-[4/5] p-3 md:aspect-[5/6]">
+      <div className="relative aspect-[4/5] p-3">
         <Corner c="left-0 top-0 border-l-2 border-t-2 border-accent" /><Corner c="right-0 top-0 border-r-2 border-t-2 border-cyan" />
         <Corner c="bottom-0 left-0 border-b-2 border-l-2 border-cyan" /><Corner c="bottom-0 right-0 border-b-2 border-r-2 border-accent" />
         <HeroCarousel />

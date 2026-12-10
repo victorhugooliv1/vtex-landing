@@ -8,6 +8,7 @@ Uso básico (processa tudo que estiver na pasta "fotos"):
 Opções:
     python aplicar_identidade.py --formato retrato
     python aplicar_identidade.py --largura 1080      (reduz para um tamanho fixo)
+    python aplicar_identidade.py --para-site         (fotos do carrossel do site)
     python aplicar_identidade.py --png               (sem compressão)
     python aplicar_identidade.py --formato story --entrada minhas_fotos --saida prontas
     python aplicar_identidade.py --sem-texto
@@ -116,7 +117,7 @@ def tamanho_final(foto, proporcao, largura):
     return w, h
 
 
-def aplicar(caminho, destino, formato, texto, largura=None, png=False):
+def aplicar(caminho, destino, formato, texto, largura=None, png=False, site=False):
     foto = ImageOps.exif_transpose(Image.open(caminho)).convert("RGB")
     original = foto.size
     tam = tamanho_final(foto, FORMATOS[formato], largura)
@@ -139,14 +140,16 @@ def aplicar(caminho, destino, formato, texto, largura=None, png=False):
 
     d = ImageDraw.Draw(img)
     m, c, l, larg = int(30 * s), int(34 * s), int(96 * s), max(3, int(5 * s))
-    cantoneira(d, m, m, c, l, larg, LARANJA)
-    cantoneira(d, w - m, h - m, c, l, larg, CIANO, inverter=True)
+    if not site:  # no site, os cantos e a logo já existem na própria página
+        cantoneira(d, m, m, c, l, larg, LARANJA)
+        cantoneira(d, w - m, h - m, c, l, larg, CIANO, inverter=True)
 
     # Logo no topo direito
-    logo = Image.open(PASTA / "assets" / "logo.png").convert("RGBA")
-    lw = int(230 * s)
-    logo = logo.resize((lw, int(logo.height * lw / logo.width)), Image.LANCZOS)
-    img.alpha_composite(logo, (w - lw - int(56 * s), int(56 * s)))
+    if not site:
+        logo = Image.open(PASTA / "assets" / "logo.png").convert("RGBA")
+        lw = int(230 * s)
+        logo = logo.resize((lw, int(logo.height * lw / logo.width)), Image.LANCZOS)
+        img.alpha_composite(logo, (w - lw - int(56 * s), int(56 * s)))
 
     # Título do serviço, com o traço laranja + ciano acima
     if texto:
@@ -154,7 +157,7 @@ def aplicar(caminho, destino, formato, texto, largura=None, png=False):
         margem = int(64 * s)
         linhas = quebrar(texto, f, w - margem * 2 - int(80 * s), d)
         alt_linha = int(74 * s)
-        y = h - margem - int(20 * s) - alt_linha * len(linhas)
+        y = h - margem - int(20 * s) - (int(40 * s) if site else 0) - alt_linha * len(linhas)
         d.rectangle([margem, y - int(28 * s), margem + int(64 * s), y - int(22 * s)], fill=LARANJA)
         d.rectangle([margem + int(76 * s), y - int(28 * s), margem + int(100 * s), y - int(22 * s)], fill=CIANO)
         for i, linha in enumerate(linhas):
@@ -173,9 +176,12 @@ def main():
     p.add_argument("--formato", choices=FORMATOS, default="quadrado")
     p.add_argument("--sem-texto", action="store_true")
     p.add_argument("--largura", type=int, help="largura final em px (ex.: 1080). Sem isso, mantém a resolução da foto")
+    p.add_argument("--para-site", action="store_true", help="modo carrossel do site: formato retrato, até 2400 px, sem cantos nem logo (a página já tem)")
     p.add_argument("--png", action="store_true", help="salva em PNG, sem nenhuma compressão com perda")
     a = p.parse_args()
 
+    if a.para_site:
+        a.formato, a.largura = "retrato", a.largura or 2400
     entrada, saida = Path(a.entrada), Path(a.saida)
     saida.mkdir(parents=True, exist_ok=True)
     fotos = sorted(x for x in entrada.iterdir() if x.suffix.lower() in EXTENSOES)
@@ -185,8 +191,9 @@ def main():
     for foto in fotos:
         texto = None if a.sem_texto else foto.stem.replace("_", " ").replace("-", " ").strip().capitalize()
         destino = saida / f"{foto.stem}_{a.formato}.jpg"
-        aplicar(foto, destino, a.formato, texto, a.largura, a.png)
-        print(f"Pronta: {destino.name}")
+        aplicar(foto, destino, a.formato, texto, a.largura, a.png, a.para_site)
+        saida_real = destino.with_suffix(".png") if a.png else destino
+        print(f"Pronta: {saida_real.name} ({saida_real.stat().st_size // 1024} KB)")
     print(f"\n{len(fotos)} foto(s) salvas em '{saida}'.")
 
 
