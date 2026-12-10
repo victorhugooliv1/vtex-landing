@@ -1,3 +1,5 @@
 site/.next
 site/node_modules
 .vscode
+out
+site/out
