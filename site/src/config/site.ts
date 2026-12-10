@@ -3,8 +3,8 @@ export const site = {
   name: "VTX Tech",
   tagline: "Assistência Técnica & Games",
   whatsapp: "5534997672251", // DDI + DDD + número, só dígitos
-  instagram: "https://instagram.com/vtxtech.oficial",
-  instagramHandle: "@vtxtech.oficial",
+  instagram: "https://instagram.com/vtxtechg",
+  instagramHandle: "@vtxtechg",
   city: "Uberlândia",
   state: "MG",
   url: "https://vtxtechudi.com.br",
