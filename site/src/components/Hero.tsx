@@ -10,7 +10,7 @@ export default function Hero() {
       <div>
         <p className="text-sm text-mute">{site.tagline} em {site.city} - {site.state}</p>
         <h1 className="mt-5 text-5xl font-extrabold leading-[1.02] tracking-[-0.035em] md:text-7xl">Seu equipamento em boas mãos.</h1>
-        <p className="mt-6 max-w-md text-lg leading-relaxed text-mute">Manutenção especializada em consoles, controles e computadores. Diagnóstico cuidadoso e soluções para seus equipamentos.</p>
+        <p className="mt-6 max-w-md text-lg leading-relaxed text-mute">Assistência técnica especializada em consoles, controles e computadores em {site.city}. Diagnóstico cuidadoso, correção de drift, analógicos Hall Effect, limpeza e microssoldagem.</p>
         <div className="mt-10 flex flex-wrap gap-3">
           <a href="#orcamento" className="chamfer bg-accent px-6 py-3.5 font-semibold text-ink transition hover:bg-cyan">Solicitar orçamento</a>
           <a href="#servicos" className="chamfer border border-line bg-graphite px-6 py-3.5 font-semibold transition hover:text-cyan">Conhecer serviços</a>

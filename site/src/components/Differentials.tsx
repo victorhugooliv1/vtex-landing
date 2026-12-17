@@ -6,7 +6,7 @@ const items = [
 ];
 export default function Differentials() {
   return (
-    <section id="diferenciais" className="bg-graphite py-24 md:py-28">
+    <section id="diferenciais" aria-label="Nossos diferenciais" className="bg-graphite py-24 md:py-28">
       <div className="mx-auto grid max-w-6xl gap-10 px-5 sm:grid-cols-2 lg:grid-cols-4">
         {items.map(([t, d]) => (
           <div key={t} className="border-l-2 border-cyan/80 pl-5">
